@@ -1,0 +1,15 @@
+# Claude Skills Factory - Production Dependencies
+
+# YAML processing for skill frontmatter validation
+PyYAML>=6.0.1
+
+# Token counting for skill validation
+tiktoken>=0.5.2
+
+# PDF processing (for convert_pdf_to_images.py)
+PyMuPDF>=1.23.8
+Pillow>=10.1.0
+
+# Excel/OOXML processing (for recalc.py and utilities.py)
+# Note: LibreOffice must be installed separately for recalc.py
+openpyxl>=3.1.2

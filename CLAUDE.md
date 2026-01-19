@@ -57,14 +57,50 @@ description: What this skill does and when to use it.
 
 **Invalid names:** `My Skill`, `my_skill`, `MySkill`, `MY-SKILL`
 
-## Skill Creation Process (from SKILL.md)
+## Skill Creation Process
 
 1. **Understand** - Gather concrete examples of how the skill will be used
 2. **Plan** - Identify reusable scripts, references, and assets needed
-3. **Initialize** - Run `init_skill.py` to generate the skill directory template
+3. **Initialize** - Run `python scripts/init_skill.py "Skill Name" "Description"` to generate the skill directory template
 4. **Edit** - Implement resources and write SKILL.md body
-5. **Package** - Run `package_skill.py` to create distributable .skill file
-6. **Iterate** - Refine based on real usage
+5. **Validate** - Run `python scripts/validate_skill.py skill-name/` to check for errors
+6. **Package** - Run `python scripts/package_skill.py skill-name/` to create distributable .zip file
+7. **Iterate** - Refine based on real usage
+
+## Automation Scripts
+
+The `scripts/` directory contains automation tools for skill creation:
+
+### init_skill.py
+```bash
+python scripts/init_skill.py "My Web Testing Skill" "A skill for testing web applications"
+```
+- Automatically converts names to kebab-case (my-web-testing-skill)
+- Creates proper directory structure with SKILL.md template
+- Generates scripts/, references/, assets/ subdirectories
+- Includes valid YAML frontmatter
+
+### validate_skill.py
+```bash
+python scripts/validate_skill.py my-skill/
+```
+- Validates YAML frontmatter syntax and required fields
+- Checks naming conventions (kebab-case, lowercase only)
+- Verifies name matches directory name
+- Warns about description length (recommends 10-100 words)
+- Checks SKILL.md body length (recommends under 500 lines)
+- Estimates token count
+- Validates referenced files exist
+
+### package_skill.py
+```bash
+python scripts/package_skill.py my-skill/
+python scripts/package_skill.py my-skill/ --include-resources  # Include scripts/references/assets
+```
+- Validates skill before packaging
+- Creates properly named .zip file (skill-name-skill.zip)
+- Optionally includes resource directories
+- Ready for upload to Claude.ai
 
 ## Core Principles for Skill Design
 
@@ -84,12 +120,55 @@ When skills use MCP tools (like Firecrawl or Google Sheets), follow this critica
 - bash_tool can only process data AFTER MCP returns results
 - Network calls from within bash_tool Python scripts will fail
 
+## Testing
+
+### Running Tests
+
+Install dependencies:
+```bash
+pip install -r requirements-dev.txt
+```
+
+Run all tests:
+```bash
+pytest
+```
+
+Run tests with coverage:
+```bash
+pytest --cov=scripts --cov="Claude Skills Examples" --cov-report=term-missing
+```
+
+Run specific test file:
+```bash
+pytest tests/test_validate_skill.py
+pytest tests/test_utilities.py -v
+```
+
+### Test Organization
+
+- `tests/test_validate_skill.py` - Tests for skill validation
+- `tests/test_init_skill.py` - Tests for skill initialization
+- `tests/test_package_skill.py` - Tests for skill packaging
+- `tests/test_utilities.py` - Tests for OOXML XML editor utility
+- `tests/test_recalc.py` - Tests for Excel recalculation utility
+- `tests/test_convert_pdf_to_images.py` - Tests for PDF conversion utility
+
+### Coverage Targets
+
+- Automation scripts (init, package, validate): 85%+
+- Utility scripts (utilities.py, recalc.py, convert_pdf_to_images.py): 75%+
+
 ## Packaging for Claude.ai
 
 To create a skill package for Claude.ai upload:
 ```bash
+# Automated (recommended):
+python scripts/package_skill.py skill-name/
+
+# Manual (if needed):
 cd skill-folder/
 zip skill-name-skill.zip SKILL.md
 ```
 
-The .zip should contain only the SKILL.md file for easy import.
+The .zip should contain only the SKILL.md file for easy import (unless you specifically need to bundle resources).
