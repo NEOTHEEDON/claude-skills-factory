@@ -67,16 +67,125 @@ Instructions and content here...
 
 ## Creating a Skill
 
+### Quick Start
+
+```bash
+# 1. Initialize a new skill
+python scripts/init_skill.py "My Web Testing Skill" "A skill for testing web applications"
+
+# 2. Edit the generated SKILL.md
+cd my-web-testing-skill/
+# ... edit SKILL.md ...
+
+# 3. Validate your skill
+python scripts/validate_skill.py my-web-testing-skill/
+
+# 4. Package for distribution
+python scripts/package_skill.py my-web-testing-skill/
+```
+
+### Manual Process
+
 1. **Understand** - Gather examples of how the skill will be used
 2. **Plan** - Identify scripts, references, and assets needed
 3. **Initialize** - Create the skill directory structure
 4. **Edit** - Write the SKILL.md and implement resources
-5. **Package** - Create a `.zip` for distribution
-6. **Iterate** - Refine based on real usage
+5. **Validate** - Check for errors and best practices
+6. **Package** - Create a `.zip` for distribution
+7. **Iterate** - Refine based on real usage
+
+## Automation Scripts
+
+### init_skill.py - Create New Skills
+```bash
+python scripts/init_skill.py "Skill Name" "Description of what it does"
+
+# Options:
+#   --output PATH     # Custom output directory
+#   --no-subdirs      # Don't create scripts/references/assets
+#   --force          # Overwrite existing skill
+```
+
+### validate_skill.py - Quality Checks
+```bash
+python scripts/validate_skill.py my-skill/
+
+# Validates:
+# ✓ YAML frontmatter syntax
+# ✓ Naming conventions (kebab-case)
+# ✓ Description quality (10-100 words)
+# ✓ Body length (under 500 lines)
+# ✓ Token count estimation
+# ✓ Referenced files exist
+
+# Options:
+#   --strict    # Treat warnings as errors
+```
+
+### package_skill.py - Create Distributions
+```bash
+python scripts/package_skill.py my-skill/
+
+# Options:
+#   --output FILE            # Custom output filename
+#   --include-resources      # Bundle scripts/references/assets
+#   --no-validate           # Skip validation (not recommended)
+#   --force                 # Overwrite existing .zip
+```
+
+## Development
+
+### Setup
+
+```bash
+# Install production dependencies
+pip install -r requirements.txt
+
+# Install development dependencies (includes testing)
+pip install -r requirements-dev.txt
+```
+
+### Running Tests
+
+```bash
+# Run all tests
+pytest
+
+# Run with coverage
+pytest --cov=scripts --cov="Claude Skills Examples" --cov-report=html
+
+# Run specific test file
+pytest tests/test_validate_skill.py -v
+```
+
+### Test Coverage
+
+| Component | Coverage Target |
+|-----------|----------------|
+| Automation scripts | 85%+ |
+| Utility scripts | 75%+ |
+
+### Project Structure
+
+```
+claude-skills-factory/
+├── scripts/                    # Automation tools
+│   ├── init_skill.py          # Create new skills
+│   ├── validate_skill.py      # Quality checks
+│   └── package_skill.py       # Package for distribution
+├── tests/                      # Test suite
+├── Claude Skills Examples/     # Example skills
+├── Claude Skills Bank/         # Ready-to-use skills
+└── wholesale-discovery-agent/  # Advanced MCP example
+```
 
 ## Packaging for Claude.ai
 
 ```bash
+# Automated (recommended):
+python scripts/package_skill.py my-skill/
+
+# Manual (if needed):
 cd skill-folder/
 zip skill-name-skill.zip SKILL.md
 ```
